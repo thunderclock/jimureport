@@ -47,14 +47,20 @@ public class JimuReportTokenServiceImpl implements JmReportTokenServiceI {
 
     /**
      * 通过Token获取登录人用户名
+     * 当 token 无效时（如分享链接、未登录访问）返回 "anonymous"，避免 NotLoginException 导致请求失败
      * @param token
      * @return
      */
     @Override
     public String getUsername(String token) {
-        String username = StpUtil.getLoginIdAsString();
-        log.debug("------SA--TOKEN-----RequestPath={} ，Token={} , LoginId={}", SaHolder.getRequest().getRequestPath(), token, username);
-        return username;
+        try {
+            String username = StpUtil.getLoginIdAsString();
+            log.debug("------SA--TOKEN-----RequestPath={} ，Token={} , LoginId={}", SaHolder.getRequest().getRequestPath(), token, username);
+            return username;
+        } catch (NotLoginException e) {
+            log.debug("Token 无效或未登录，使用匿名用户: token={}, path={}", token, SaHolder.getRequest().getRequestPath());
+            return "anonymous";
+        }
     }
 
     /**

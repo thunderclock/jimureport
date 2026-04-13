@@ -8,3 +8,6 @@
 
 ## front
 **/*.lock
+
+## mysql
+/deploy/mysqldb/

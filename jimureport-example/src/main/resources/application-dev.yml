@@ -13,7 +13,7 @@ spring:
       max-request-size: 10MB
   #数据库
   datasource:
-    url: jdbc:mysql://${MYSQL-HOST:127.0.0.1}:${MYSQL-PORT:3306}/${MYSQL-DB:jimureport}?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DB:jimureport}?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -129,8 +129,12 @@ jeecg:
       - 30
       - 40
     ai:
+      # 不使用AI功能时可设为 false，避免日志警告
+      enabled: false
       jeecg-host: http://localhost:8080/jeecgboot/
 #输出sql日志
 logging:
   level:
     org.jeecg.modules.jmreport: info
+    # 若 ai.enabled 无效，可降低 AI 模块日志级别减少警告输出
+    # org.jeecg.modules.jmreport.ai: error

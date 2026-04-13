@@ -7,15 +7,17 @@ services:
       MYSQL_ROOT_PASSWORD: root
     restart: always
     container_name: jimureport-mysql
-    image: jimureport-mysql
+    image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/mysql:8.0.32-linuxarm64
     command:
       --character-set-server=utf8mb4
       --collation-server=utf8mb4_general_ci
       --explicit_defaults_for_timestamp=true
       --lower_case_table_names=1
       --max_allowed_packet=128M
+    volumes:
+      - ../deploy/mysqldb:/var/lib/mysql
     ports:
-      - 3307:3306
+      - 3306:3306
     networks:
       - jimureport-network
 
@@ -25,6 +27,10 @@ services:
     restart: always
     container_name: jimureport
     image: jimureport
+    environment:
+      MYSQL_HOST: jimureport-mysql
+      MYSQL_PORT: 3306
+      MYSQL_DB: jimureport
     ports:
       - 8085:8085
     networks:
